@@ -1,0 +1,2475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Magical.03</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aspenwood Library Explorers</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --panel: #ffffff;
+      --panel-soft: #f8fbff;
+      --text: #203246;
+      --muted: #65788b;
+      --line: #d8e3ee;
+      --brand: #5378aa;
+      --brand-dark: #3f5f89;
+      --brand-soft: #eaf1fb;
+      --read: #7ea6d8;
+      --watch: #69b38c;
+      --think: #d3a050;
+      --create: #7c69ca;
+      --explore: #bf6283;
+      --success: #2f8b68;
+      --success-soft: #e9f6ef;
+      --warning: #9b6721;
+      --warning-soft: #fff4e6;
+      --danger: #b94c5d;
+      --danger-soft: #fdecef;
+      --gold-soft: #fff8e8;
+      --shadow: 0 14px 34px rgba(25, 43, 67, 0.10);
+      --shadow-soft: 0 8px 16px rgba(25, 43, 67, 0.06);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, #fafdff 0%, #fafdff 18%, transparent 40%),
+        linear-gradient(180deg, #f8fbff 0%, #edf3f9 100%);
+    }
+
+    button, input, select, textarea, a { font: inherit; }
+
+    .app-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 18px 44px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffffff 0%, #eef5ff 45%, #f7fbff 100%);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 260px;
+      height: 260px;
+      right: -80px;
+      top: -100px;
+      background: radial-gradient(circle, rgba(83,120,170,0.10) 0%, rgba(83,120,170,0.02) 60%, transparent 70%);
+    }
+
+    .hero::after {
+      width: 200px;
+      height: 200px;
+      left: -70px;
+      bottom: -90px;
+      background: radial-gradient(circle, rgba(124,105,202,0.08) 0%, rgba(124,105,202,0.02) 60%, transparent 70%);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      margin: 14px 0 10px;
+      font-size: clamp(2.1rem, 4vw, 3.25rem);
+      line-height: 1.03;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 820px;
+      color: var(--muted);
+      line-height: 1.72;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .mini-panel {
+      background: rgba(255,255,255,0.78);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .mini-panel h3 {
+      margin: 0 0 10px;
+      font-size: 1.04rem;
+    }
+
+    .mini-panel ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 10px 14px;
+      color: var(--muted);
+      font-weight: 700;
+      box-shadow: 0 4px 10px rgba(25, 43, 67, 0.04);
+    }
+
+    .stop-nav {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stop-btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      min-height: 106px;
+      box-shadow: 0 6px 16px rgba(25, 43, 67, 0.05);
+      transition: 0.2s ease;
+    }
+
+    .stop-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #dce9fb 0%, #eef5ff 100%);
+    }
+
+    .stop-btn:hover {
+      transform: translateY(-2px);
+      border-color: #c4d4e6;
+    }
+
+    .stop-btn.active {
+      background: linear-gradient(180deg, #ffffff 0%, #eef5ff 100%);
+      border-color: #bed0e5;
+      box-shadow: 0 14px 28px rgba(83, 120, 170, 0.12);
+    }
+
+    .stop-btn.active::before {
+      background: linear-gradient(90deg, #6f92c4 0%, #9dbbe3 100%);
+    }
+
+    .stop-btn strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stop-btn span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.36;
+      position: relative;
+      z-index: 1;
+    }
+
+    .small-progress {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--brand-dark);
+      font-weight: 800;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stop-view {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .stop-header {
+      background: linear-gradient(180deg, #fcfeff 0%, #f2f7ff 100%);
+      border-bottom: 1px solid var(--line);
+      padding: 26px;
+    }
+
+    .stop-header-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+
+    .stop-header h2 {
+      margin: 8px 0;
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+    }
+
+    .stop-header p {
+      margin: 0;
+      max-width: 760px;
+      color: var(--muted);
+      line-height: 1.72;
+    }
+
+    .progress-pill {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 10px 14px;
+      white-space: nowrap;
+      color: var(--brand-dark);
+      font-weight: 800;
+      box-shadow: 0 6px 14px rgba(25, 43, 67, 0.05);
+    }
+
+    .finished-stop {
+      margin-top: 18px;
+      background: linear-gradient(180deg, #f5fcf8 0%, #edf8f2 100%);
+      border: 1px solid #cae5d5;
+      color: #25674e;
+      border-radius: 16px;
+      padding: 16px;
+      font-weight: 800;
+    }
+
+    .cards-grid {
+      padding: 22px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .activity-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px;
+      min-height: 268px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 18px rgba(25, 43, 67, 0.05);
+    }
+
+    .activity-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 100%;
+      height: 5px;
+    }
+
+    .activity-card.read-card::before { background: linear-gradient(90deg, var(--read) 0%, #b9d2ef 100%); }
+    .activity-card.watch-card::before { background: linear-gradient(90deg, var(--watch) 0%, #bfe2cd 100%); }
+    .activity-card.think-card::before { background: linear-gradient(90deg, var(--think) 0%, #f1d6a6 100%); }
+    .activity-card.create-card::before { background: linear-gradient(90deg, var(--create) 0%, #c9bdf5 100%); }
+    .activity-card.explore-card::before { background: linear-gradient(90deg, var(--explore) 0%, #efbfd1 100%); }
+
+    .card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      width: fit-content;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .read-badge { background: #ecf4ff; color: #315d8e; }
+    .watch-badge { background: #ebf8ef; color: #2d7b55; }
+    .think-badge { background: #fff5e8; color: #936424; }
+    .create-badge { background: #f2eefc; color: #5c4a9b; }
+    .explore-badge { background: #fdeef3; color: #a0435b; }
+
+    .activity-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      line-height: 1.32;
+      position: relative;
+      z-index: 1;
+    }
+
+    .activity-card p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      line-height: 1.66;
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-status {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .card-status.done { color: var(--success); }
+
+    .toolbar {
+      padding: 0 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-note {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .primary-btn,
+    .secondary-btn,
+    .ghost-btn,
+    .primary-link {
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .primary-btn,
+    .primary-link {
+      background: var(--brand);
+      color: #fff;
+      box-shadow: 0 10px 18px rgba(83, 120, 170, 0.18);
+    }
+
+    .primary-btn:hover,
+    .primary-link:hover {
+      background: var(--brand-dark);
+      transform: translateY(-1px);
+    }
+
+    .secondary-btn {
+      background: #eef4fb;
+      color: var(--brand-dark);
+      border: 1px solid #d6e2f0;
+    }
+
+    .ghost-btn {
+      background: #fff;
+      color: var(--muted);
+      border: 1px solid var(--line);
+    }
+
+    .activity-screen {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 29, 44, 0.48);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 18px;
+    }
+
+    .activity-screen.open { display: flex; }
+
+    .activity-modal {
+      width: min(1000px, 100%);
+      max-height: 92vh;
+      overflow: auto;
+      background: #fff;
+      border-radius: 30px;
+      border: 1px solid var(--line);
+      box-shadow: 0 30px 60px rgba(16, 26, 41, 0.24);
+    }
+
+    .activity-modal-header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: linear-gradient(180deg, #fdfeff 0%, #f1f7ff 100%);
+      border-bottom: 1px solid var(--line);
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .activity-stop-label {
+      display: inline-flex;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .activity-modal-header h2 {
+      margin: 8px 0 0;
+      font-size: 1.55rem;
+    }
+
+    .close-btn {
+      background: #fff;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .activity-body { padding: 24px; }
+
+    .activity-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .activity-badge.read { background: #ecf4ff; color: #315d8e; }
+    .activity-badge.watch { background: #ebf8ef; color: #2d7b55; }
+    .activity-badge.think { background: #fff5e8; color: #936424; }
+    .activity-badge.create { background: #f2eefc; color: #5c4a9b; }
+    .activity-badge.explore { background: #fdeef3; color: #a0435b; }
+
+    .lead {
+      margin: 0 0 20px;
+      color: var(--muted);
+      line-height: 1.72;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 18px;
+    }
+
+    .activity-panel {
+      background: linear-gradient(180deg, #fbfdff 0%, #f6faff 100%);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 6px 14px rgba(25, 43, 67, 0.04);
+    }
+
+    .activity-panel h3 {
+      margin: 0 0 12px;
+      font-size: 1.04rem;
+    }
+
+    .help-note {
+      color: var(--muted);
+      line-height: 1.72;
+    }
+
+    .complete-banner {
+      margin-top: 14px;
+      background: linear-gradient(180deg, #f5fcf8 0%, #edf8f2 100%);
+      border: 1px solid #cae5d5;
+      color: #25674e;
+      border-radius: 14px;
+      padding: 14px;
+      font-weight: 800;
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .book-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 12px;
+      align-items: start;
+      box-shadow: 0 6px 12px rgba(25, 43, 67, 0.04);
+    }
+
+    .book-cover {
+      height: 110px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #334;
+      font-weight: 800;
+      text-align: center;
+      padding: 8px;
+      font-size: 0.8rem;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .book-meta strong { display: block; margin-bottom: 4px; }
+    .book-meta div {
+      color: var(--muted);
+      line-height: 1.58;
+      font-size: 0.95rem;
+    }
+
+    .teacher-note,
+    .watch-prompt,
+    .form-note,
+    .reflection-card,
+    .quest-note {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      color: var(--muted);
+      line-height: 1.68;
+      margin-top: 12px;
+    }
+
+    .video-box {
+      background: #fff;
+      border: 1px dashed #c7d5e5;
+      border-radius: 18px;
+      min-height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--muted);
+      padding: 20px;
+    }
+
+    .video-frame {
+      width: 100%;
+      height: 360px;
+      border: 0;
+      border-radius: 18px;
+      background: #000;
+    }
+
+    .tag-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .prompt-list,
+    .criteria-list,
+    .form-fields-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .reflection-grid,
+    .quiz-options,
+    .sorter-list,
+    .sequence-list,
+    .quest-scenarios {
+      display: grid;
+      gap: 12px;
+    }
+
+    .reflection-card h4,
+    .sorter-card h4,
+    .scenario-card h4 {
+      margin: 0 0 8px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .starter {
+      color: var(--brand-dark);
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .sample {
+      margin-top: 8px;
+      font-size: 0.92rem;
+    }
+
+    .quiz-option,
+    .sorter-card,
+    .sequence-row,
+    .scenario-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      transition: 0.2s ease;
+    }
+
+    .quiz-option {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      cursor: pointer;
+    }
+
+    .quiz-option input { margin-top: 4px; transform: scale(1.15); }
+
+    .sorter-choices,
+    .scenario-choices {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .sorter-choices label,
+    .scenario-choices label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+    }
+
+    .choice-correct {
+      border-color: #9fd5bc;
+      background: var(--success-soft);
+    }
+
+    .choice-incorrect {
+      border-color: #ebb0ba;
+      background: var(--danger-soft);
+    }
+
+    .sequence-row {
+      display: grid;
+      grid-template-columns: 1fr 120px;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .sequence-row select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #c9d7e5;
+      background: #fff;
+    }
+
+    .feedback {
+      margin-top: 16px;
+      display: none;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-weight: 700;
+      line-height: 1.65;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.success {
+      background: var(--success-soft);
+      color: #25674e;
+      border: 1px solid #b6dec8;
+    }
+    .feedback.retry {
+      background: var(--warning-soft);
+      color: #94611e;
+      border: 1px solid #f0d1a6;
+    }
+    .feedback.error {
+      background: var(--danger-soft);
+      color: #973246;
+      border: 1px solid #ebb0ba;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    /* Etiquette Quest */
+    .quest-shell { display: grid; gap: 18px; }
+
+    .quest-hero {
+      background: linear-gradient(135deg, #fffdf8 0%, #fff6ea 55%, #fffefc 100%);
+      border: 1px solid #efdcb8;
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 8px 18px rgba(184,128,31,0.08);
+    }
+
+    .quest-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-soft);
+      color: #8d6216;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .quest-hero h3 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+    }
+
+    .quest-hero p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.72;
+    }
+
+    .quest-progress {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .quest-step {
+      background: #fff;
+      border: 1px solid #eadcbf;
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: 0 6px 12px rgba(184,128,31,0.04);
+    }
+
+    .quest-step strong {
+      display: block;
+      font-size: 0.82rem;
+      margin-bottom: 5px;
+      color: #7f5b1d;
+    }
+
+    .quest-step span {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .quest-step.active {
+      background: linear-gradient(180deg, #fffdf7 0%, #fff2d7 100%);
+      border-color: #e6c98e;
+    }
+
+    .quest-step.done {
+      background: linear-gradient(180deg, #f3fcf7 0%, #e7f7ef 100%);
+      border-color: #b9ddc8;
+    }
+
+    .quest-round-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+    }
+
+    .quest-side-panel {
+      background: linear-gradient(180deg, #fbfdff 0%, #f6faff 100%);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .quest-side-panel h4 {
+      margin: 0 0 10px;
+    }
+
+    .quest-badge-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .quest-badge-pill {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .quest-final {
+      background: linear-gradient(135deg, #fffef8 0%, #f7fbff 50%, #f5fcf8 100%);
+      border: 1px solid #e4eadf;
+      border-radius: 24px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 14px 26px rgba(25, 43, 67, 0.08);
+    }
+
+    .quest-final .emoji {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .quest-final h3 {
+      margin: 0 0 10px;
+      font-size: 1.5rem;
+    }
+
+    .quest-stars {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 14px 0 16px;
+      font-size: 1.5rem;
+    }
+
+    @media (max-width: 1100px) {
+      .stop-nav { grid-template-columns: repeat(3, 1fr); }
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-grid,
+      .activity-grid,
+      .quest-round-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .stop-nav,
+      .cards-grid,
+      .books-grid,
+      .quest-progress { grid-template-columns: 1fr; }
+      .sequence-row { grid-template-columns: 1fr; }
+      .activity-modal-header,
+      .activity-body,
+      .stop-header,
+      .hero { padding: 18px; }
+      .toolbar { padding: 0 18px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <section class="hero">
+      <div class="eyebrow">📚 Calm • Modern • K–5</div>
+      <h1>Aspenwood Library Explorers</h1>
+      <p>
+        Explore the library through reading, watching, thinking, creating, and reflecting.
+        Explore cards can open Microsoft Forms for reflection, while Think cards can grow into longer mini-games.
+      </p>
+
+      <div class="hero-grid">
+        <div class="mini-panel">
+          <h3>Learning flow</h3>
+          <ul>
+            <li><strong>Read:</strong> browse a virtual bookshelf connected to the topic</li>
+            <li><strong>Watch:</strong> view a video and discuss key ideas</li>
+            <li><strong>Think:</strong> play a digital game or challenge</li>
+            <li><strong>Create:</strong> respond with a creative prompt</li>
+            <li><strong>Explore:</strong> open a Microsoft Form for the Big 3 reflection</li>
+          </ul>
+        </div>
+
+        <div class="mini-panel">
+          <h3>Quick view</h3>
+          <div class="pill-wrap">
+            <div class="pill">6 stops</div>
+            <div class="pill">5 cards each</div>
+            <div class="pill">Explore uses Forms</div>
+            <div class="pill">Stop 2 has Etiquette Quest</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="stopNav" class="stop-nav"></div>
+
+    <section class="stop-view">
+      <div id="stopHeader" class="stop-header"></div>
+      <div id="cardsGrid" class="cards-grid"></div>
+      <div class="toolbar">
+        <div class="toolbar-note">Tip: This version saves only completion checkmarks on the device. Reflection writing goes into Microsoft Forms.</div>
+        <button class="ghost-btn" onclick="resetProgress()">Reset Progress</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="activityScreen" class="activity-screen" aria-hidden="true">
+    <div class="activity-modal">
+      <div class="activity-modal-header">
+        <div>
+          <div id="activityStopLabel" class="activity-stop-label"></div>
+          <h2 id="activityTitle">Activity</h2>
+        </div>
+        <button class="close-btn" onclick="closeCard()">Close ✕</button>
+      </div>
+      <div id="activityContent" class="activity-body"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "aspenwood_library_progress_v4";
+    const CARD_ORDER = ["read", "watch", "think", "create", "explore"];
+    let currentStop = 1;
+    let etiquetteQuestState = null;
+
+    const reflectionForms = {
+      1: "https://forms.office.com/r/stop1placeholder",
+      2: "https://forms.office.com/r/stop2placeholder",
+      3: "https://forms.office.com/r/stop3placeholder",
+      4: "https://forms.office.com/r/stop4placeholder",
+      5: "https://forms.office.com/r/stop5placeholder",
+      6: "https://forms.office.com/r/stop6placeholder"
+    };
+
+    const stops = {
+      1: {
+        title: "Stop 1 • Welcome to the Library",
+        description: "Get comfortable in the library and learn what this special space is for.",
+        cards: {
+          read: {
+            label: "Read",
+            emoji: "📖",
+            type: "bookshelf",
+            title: "Read • Virtual Library",
+            subtitle: "Browse books connected to libraries, reading, and feeling welcome.",
+            intro: "Explore books that help students think about what libraries are for and how they help us read, learn, and wonder.",
+            teacherNote: "These are placeholder shelf ideas. Later, replace them with real titles from your own library.",
+            books: [
+              { title: "First Visit to the Library", author: "Add a title from your collection", reason: "A story about discovering what happens in a library.", color: "#dcecff" },
+              { title: "A Place for Reading", author: "Add a title from your collection", reason: "Helps students think about the library as a calm reading space.", color: "#e9f6ea" },
+              { title: "Curious Learners", author: "Add a title from your collection", reason: "Connects libraries to curiosity, discovery, and learning.", color: "#fff0d9" },
+              { title: "Welcome, Reader", author: "Add a title from your collection", reason: "Builds a welcoming feeling for new library users.", color: "#f5ebff" }
+            ]
+          },
+          watch: {
+            label: "Watch",
+            emoji: "🎬",
+            type: "video",
+            title: "Watch • What Happens in a Library?",
+            subtitle: "Notice what students do in a library.",
+            intro: "Watch and notice what people do in a library and how the space supports reading and learning.",
+            watchFor: "Watch for 3 things students can do in a library.",
+            videoTitle: "Add a library intro video here",
+            videoUrl: "",
+            afterPrompt: "What is one thing you noticed about the library?"
+          },
+          think: {
+            label: "Think",
+            emoji: "💭",
+            type: "game",
+            title: "Think • Library or Not Library?",
+            subtitle: "Decide which action belongs in the library.",
+            intro: "Choose the action that best fits a library.",
+            gameType: "quiz",
+            question: "Which action belongs in a library?",
+            options: [
+              "Shouting across the room",
+              "Running between shelves",
+              "Reading a book carefully",
+              "Throwing a book on a table"
+            ],
+            correctAnswerIndex: 2,
+            successMessage: "Exactly. Reading carefully is a strong library choice.",
+            retryMessage: "Try again. Think about what keeps the library calm and welcoming."
+          },
+          create: {
+            label: "Create",
+            emoji: "🎨",
+            type: "prompt",
+            title: "Create • Design Your Ideal Reading Spot",
+            subtitle: "Show what a calm reading space could look like.",
+            intro: "Create a picture, plan, or written idea for a welcoming reading spot in the library.",
+            formatOptions: ["Draw", "Label", "Write", "Design"],
+            task: "Create a picture or plan of a reading spot in the library.",
+            includeIdeas: [
+              "where you would sit",
+              "what you would read",
+              "what helps the space feel calm",
+              "what library tools you might need"
+            ],
+            successLooksLike: [
+              "your reading spot is safe and calm",
+              "it includes at least 2 helpful details",
+              "it shows how the library supports reading"
+            ]
+          },
+          explore: {
+            label: "Explore",
+            emoji: "🔎",
+            type: "reflection-form",
+            title: "Explore • Big 3 Reflection",
+            subtitle: "Think about what you learned in this stop.",
+            intro: "Use the Big 3 to reflect on your learning.",
+            prompts: [
+              { question: "What am I learning?", starter: "I am learning...", sample: "I am learning what a library is for." },
+              { question: "Why is it important?", starter: "This is important because...", sample: "This is important because the library helps people read and learn." },
+              { question: "What will I do with this learning?", starter: "I will...", sample: "I will use the library in a calm and respectful way." }
+            ]
+          }
+        }
+      },
+
+      2: {
+        title: "Stop 2 • Library Etiquette",
+        description: "Practice the choices that help make the library a calm, safe, and welcoming place.",
+        cards: {
+          read: {
+            label: "Read",
+            emoji: "📖",
+            type: "bookshelf",
+            title: "Read • Virtual Library",
+            subtitle: "Browse books connected to respect, manners, and self-control.",
+            intro: "Explore books that help students think about respectful choices, patience, and how our actions affect others.",
+            teacherNote: "Replace these placeholder shelf cards later with real picture books or read-alouds from your collection.",
+            books: [
+              { title: "Making Good Choices", author: "Add a title from your collection", reason: "Supports discussion about behavior in shared spaces.", color: "#dcecff" },
+              { title: "Waiting My Turn", author: "Add a title from your collection", reason: "Connects to patience and respectful routines.", color: "#e9f6ea" },
+              { title: "Quiet Voices, Calm Bodies", author: "Add a title from your collection", reason: "Supports self-regulation and library manners.", color: "#fff0d9" },
+              { title: "Respect for Others", author: "Add a title from your collection", reason: "Helps students see why behavior matters in a shared space.", color: "#f5ebff" }
+            ]
+          },
+          watch: {
+            label: "Watch",
+            emoji: "🎬",
+            type: "video",
+            title: "Watch • How We Act in the Library",
+            subtitle: "Notice the behaviors that help the library stay calm and welcoming.",
+            intro: "Watch for the choices students make while using the library.",
+            watchFor: "Watch for 3 good library choices.",
+            videoTitle: "Add a library etiquette video here",
+            videoUrl: "",
+            afterPrompt: "Which library rule do you think is most important? Why?"
+          },
+          think: {
+            label: "Think",
+            emoji: "💭",
+            type: "game",
+            title: "Think • Etiquette Quest",
+            subtitle: "Complete four mini-challenges to become an Etiquette Expert.",
+            intro: "Play through four challenges about voices, line-ups, respectful choices, and library behavior.",
+            gameType: "etiquette-quest",
+            quest: {
+              introTitle: "Etiquette Quest",
+              introText: "Your mission is to help keep the library calm, safe, and welcoming. Complete each round to earn your Etiquette Expert badge.",
+              rounds: [
+                {
+                  label: "Sort It",
+                  kind: "sorter",
+                  prompt: "Round 1: Sort each action as a Good Choice or Poor Choice.",
+                  sorterOptions: [
+                    { label: "Good Choice", value: "good" },
+                    { label: "Poor Choice", value: "poor" }
+                  ],
+                  items: [
+                    { id: 1, text: "Using a quiet voice", correct: "good" },
+                    { id: 2, text: "Waiting your turn", correct: "good" },
+                    { id: 3, text: "Pushing in line", correct: "poor" },
+                    { id: 4, text: "Walking calmly", correct: "good" },
+                    { id: 5, text: "Throwing a book on a table", correct: "poor" },
+                    { id: 6, text: "Keeping hands to yourself", correct: "good" }
+                  ]
+                },
+                {
+                  label: "Voice Check",
+                  kind: "scenario-radio",
+                  prompt: "Round 2: Pick the best voice level for each situation.",
+                  scenarios: [
+                    {
+                      id: 1,
+                      text: "Two students are reading beside you.",
+                      options: ["Playground voice", "Classroom voice", "Quiet voice"],
+                      correctAnswerIndex: 2
+                    },
+                    {
+                      id: 2,
+                      text: "You need to ask the librarian where to find a book.",
+                      options: ["Quiet voice", "Shouting voice", "Outdoor voice"],
+                      correctAnswerIndex: 0
+                    },
+                    {
+                      id: 3,
+                      text: "You are excited about a funny page in a book.",
+                      options: ["Scream-laugh", "Quiet voice", "Run over and yell"],
+                      correctAnswerIndex: 1
+                    }
+                  ]
+                },
+                {
+                  label: "Line Up",
+                  kind: "select-all",
+                  prompt: "Round 3: Choose all the actions that belong in the checkout line.",
+                  options: [
+                    "Hold your book",
+                    "Wait your turn",
+                    "Push ahead",
+                    "Keep hands to yourself",
+                    "Talk loudly across the room",
+                    "Move forward when it is your turn"
+                  ],
+                  correctAnswers: [0, 1, 3, 5]
+                },
+                {
+                  label: "What Next?",
+                  kind: "scenario-radio",
+                  prompt: "Round 4: Pick the best action in each library situation.",
+                  scenarios: [
+                    {
+                      id: 1,
+                      text: "You want to show your friend a book you found.",
+                      options: [
+                        "Run and shout across the room",
+                        "Walk over calmly and use a quiet voice",
+                        "Throw the book onto the table"
+                      ],
+                      correctAnswerIndex: 1
+                    },
+                    {
+                      id: 2,
+                      text: "You are near the checkout desk and another student is already there.",
+                      options: [
+                        "Stand in line and wait your turn",
+                        "Push to the front",
+                        "Grab the scanner"
+                      ],
+                      correctAnswerIndex: 0
+                    },
+                    {
+                      id: 3,
+                      text: "You accidentally bump into a chair and make noise.",
+                      options: [
+                        "Keep making noise",
+                        "Laugh loudly",
+                        "Settle down and continue calmly"
+                      ],
+                      correctAnswerIndex: 2
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          create: {
+            label: "Create",
+            emoji: "🎨",
+            type: "prompt",
+            title: "Create • Make a Library Respect Poster",
+            subtitle: "Teach others how to behave in the library.",
+            intro: "Create something that teaches respectful library behavior.",
+            formatOptions: ["Poster", "Mini comic", "Short writing", "Reminder sign"],
+            task: "Make a poster, sign, comic, or short piece of writing that teaches library respect.",
+            includeIdeas: [
+              "use a quiet voice",
+              "walk calmly",
+              "wait your turn",
+              "keep hands to yourself",
+              "treat books carefully"
+            ],
+            successLooksLike: [
+              "your message is clear",
+              "it teaches at least 2 respectful behaviors",
+              "it helps others understand library expectations"
+            ]
+          },
+          explore: {
+            label: "Explore",
+            emoji: "🔎",
+            type: "reflection-form",
+            title: "Explore • Big 3 Reflection",
+            subtitle: "Think about how your choices affect others in the library.",
+            intro: "Use the Big 3 to reflect on respectful behavior.",
+            prompts: [
+              { question: "What am I learning?", starter: "I am learning...", sample: "I am learning how to make good choices in the library." },
+              { question: "Why is it important?", starter: "This is important because...", sample: "This is important because good choices help everyone feel safe and ready to learn." },
+              { question: "What will I do with this learning?", starter: "I will...", sample: "I will use a quiet voice and wait my turn." }
+            ]
+          }
+        }
+      },
+
+      3: {
+        title: "Stop 3 • Book Care",
+        description: "Learn how to protect books so everyone can enjoy them.",
+        cards: {
+          read: {
+            label: "Read",
+            emoji: "📖",
+            type: "bookshelf",
+            title: "Read • Virtual Library",
+            subtitle: "Browse books connected to responsibility and caring for shared materials.",
+            intro: "Explore books that help students think about taking care of books and other shared materials.",
+            teacherNote: "Later, you can replace these with book care read-alouds or responsibility titles from your library.",
+            books: [
+              { title: "Shared Books, Shared Care", author: "Add a title from your collection", reason: "Builds the idea that library books belong to many readers.", color: "#dcecff" },
+              { title: "Gentle Hands", author: "Add a title from your collection", reason: "Supports discussion about treating materials carefully.", color: "#e9f6ea" },
+              { title: "Oops! Taking Responsibility", author: "Add a title from your collection", reason: "Helps students think about what to do when a book is damaged.", color: "#fff0d9" },
+              { title: "Book Heroes", author: "Add a title from your collection", reason: "Encourages pride in caring for books well.", color: "#f5ebff" }
+            ]
+          },
+          watch: {
+            label: "Watch",
+            emoji: "🎬",
+            type: "video",
+            title: "Watch • How to Care for a Book",
+            subtitle: "Notice the habits that help protect books.",
+            intro: "Watch carefully and notice the small choices that help books stay clean, safe, and ready for the next reader.",
+            watchFor: "Watch for 3 ways to protect a book.",
+            videoTitle: "Add a book care video here",
+            videoUrl: "",
+            afterPrompt: "What is one book care habit you can use right away?"
+          },
+          think: {
+            label: "Think",
+            emoji: "💭",
+            type: "game",
+            title: "Think • Book Care Sort",
+            subtitle: "Sort actions into helpful and harmful book care choices.",
+            intro: "Choose whether each action helps books or hurts books.",
+            gameType: "sorter",
+            sorterOptions: [
+              { label: "Helps Books", value: "helps" },
+              { label: "Hurts Books", value: "hurts" }
+            ],
+            items: [
+              { id: 1, text: "Using a bookmark", correct: "helps" },
+              { id: 2, text: "Drawing in a library book", correct: "hurts" },
+              { id: 3, text: "Keeping books away from water", correct: "helps" },
+              { id: 4, text: "Stuffing a book into a messy desk", correct: "hurts" },
+              { id: 5, text: "Turning pages gently", correct: "helps" },
+              { id: 6, text: "Eating over an open library book", correct: "hurts" }
+            ],
+            successMessage: "Excellent. You know the habits that help books stay safe.",
+            retryMessage: "Try again. Book care means being gentle, clean, and responsible."
+          },
+          create: {
+            label: "Create",
+            emoji: "🎨",
+            type: "prompt",
+            title: "Create • Invent a Book Hero Tool or Poster",
+            subtitle: "Create something that helps students remember how to care for books.",
+            intro: "Design a helpful reminder, tool, or message about caring for library books.",
+            formatOptions: ["Drawing", "Poster", "Short writing", "Engineering idea"],
+            task: "Create something that reminds students how to take care of books.",
+            includeIdeas: [
+              "design a bookmark",
+              "invent a book protector",
+              "draw a Book Hero poster",
+              "write tips for safe book care"
+            ],
+            successLooksLike: [
+              "your creation teaches at least 2 ways to care for books",
+              "your idea is clear and helpful",
+              "it shows respect for shared books"
+            ]
+          },
+          explore: {
+            label: "Explore",
+            emoji: "🔎",
+            type: "reflection-form",
+            title: "Explore • Big 3 Reflection",
+            subtitle: "Think about why book care matters.",
+            intro: "Use the Big 3 to reflect on responsibility and care.",
+            prompts: [
+              { question: "What am I learning?", starter: "I am learning...", sample: "I am learning how to care for books." },
+              { question: "Why is it important?", starter: "This is important because...", sample: "This is important because many readers share library books." },
+              { question: "What will I do with this learning?", starter: "I will...", sample: "I will handle books gently and tell an adult if a book is damaged." }
+            ]
+          }
+        }
+      },
+
+      4: {
+        title: "Stop 4 • Library Sections",
+        description: "Explore different kinds of books and where they belong in the library.",
+        cards: {
+          read: {
+            label: "Read",
+            emoji: "📖",
+            type: "bookshelf",
+            title: "Read • Virtual Library",
+            subtitle: "Browse different kinds of books you may find in library sections.",
+            intro: "Explore a mix of stories and information books to notice how libraries group books into sections.",
+            teacherNote: "Later, replace these placeholders with real fiction, nonfiction, and section examples from your collection.",
+            books: [
+              { title: "A Made-Up Adventure", author: "Add a title from your collection", reason: "Represents fiction: a story created by an author.", color: "#dcecff" },
+              { title: "All About Sharks", author: "Add a title from your collection", reason: "Represents nonfiction: true information about a real topic.", color: "#e9f6ea" },
+              { title: "Early Reader Choice", author: "Add a title from your collection", reason: "Represents books designed to support newer readers.", color: "#fff0d9" },
+              { title: "Graphic Story Sample", author: "Add a title from your collection", reason: "Represents another type of book students may find in a library.", color: "#f5ebff" }
+            ]
+          },
+          watch: {
+            label: "Watch",
+            emoji: "🎬",
+            type: "video",
+            title: "Watch • Fiction, Nonfiction, and Other Sections",
+            subtitle: "Notice how books are organized into different groups.",
+            intro: "Watch and notice how libraries organize books so readers can find what they need.",
+            watchFor: "Watch for the difference between fiction and nonfiction.",
+            videoTitle: "Add a library sections video here",
+            videoUrl: "",
+            afterPrompt: "What kind of book do you want to look for the next time you visit the library?"
+          },
+          think: {
+            label: "Think",
+            emoji: "💭",
+            type: "game",
+            title: "Think • Fiction or Nonfiction?",
+            subtitle: "Sort book ideas into the correct section.",
+            intro: "Choose whether each book idea fits fiction or nonfiction.",
+            gameType: "sorter",
+            sorterOptions: [
+              { label: "Fiction", value: "fiction" },
+              { label: "Nonfiction", value: "nonfiction" }
+            ],
+            items: [
+              { id: 1, text: "A story about a dragon who learns to read", correct: "fiction" },
+              { id: 2, text: "A book about weather and storms", correct: "nonfiction" },
+              { id: 3, text: "A story about a magical treehouse", correct: "fiction" },
+              { id: 4, text: "A book about whales and where they live", correct: "nonfiction" },
+              { id: 5, text: "A fairy tale with a talking fox", correct: "fiction" },
+              { id: 6, text: "A book about the planets in our solar system", correct: "nonfiction" }
+            ],
+            successMessage: "Great work. You are learning how different sections help readers find the right books.",
+            retryMessage: "Try again. Fiction tells made-up stories. Nonfiction teaches real facts."
+          },
+          create: {
+            label: "Create",
+            emoji: "🎨",
+            type: "prompt",
+            title: "Create • Build or Draw a Mini Library Map",
+            subtitle: "Show how a library could be organized into sections.",
+            intro: "Create a map, drawing, or simple model of a library with different sections.",
+            formatOptions: ["Drawing", "Labeling", "Planning", "Simple model"],
+            task: "Create a map or model showing different sections of a library.",
+            includeIdeas: [
+              "fiction",
+              "nonfiction",
+              "picture books",
+              "checkout area",
+              "reading space"
+            ],
+            successLooksLike: [
+              "your map or model shows at least 3 library areas",
+              "the sections are labeled clearly",
+              "it helps someone understand where to look for books"
+            ]
+          },
+          explore: {
+            label: "Explore",
+            emoji: "🔎",
+            type: "reflection-form",
+            title: "Explore • Big 3 Reflection",
+            subtitle: "Think about how sections help readers.",
+            intro: "Use the Big 3 to reflect on why books are organized in libraries.",
+            prompts: [
+              { question: "What am I learning?", starter: "I am learning...", sample: "I am learning that books are organized into different sections." },
+              { question: "Why is it important?", starter: "This is important because...", sample: "This is important because sections help me find books more easily." },
+              { question: "What will I do with this learning?", starter: "I will...", sample: "I will use library sections to help me choose and find books." }
+            ]
+          }
+        }
+      },
+
+      5: {
+        title: "Stop 5 • Finding Books",
+        description: "Practice simple ways to search for books and get help when you need it.",
+        cards: {
+          read: {
+            label: "Read",
+            emoji: "📖",
+            type: "bookshelf",
+            title: "Read • Virtual Library",
+            subtitle: "Browse books connected to clues, curiosity, and finding what you need.",
+            intro: "Explore books that support searching, asking questions, and becoming a more independent library user.",
+            teacherNote: "Later, replace these placeholders with titles connected to searching, questioning, or using the library catalog.",
+            books: [
+              { title: "Finding the Right Book", author: "Add a title from your collection", reason: "Supports the idea that readers use clues to search for books.", color: "#dcecff" },
+              { title: "Questions Help Us Learn", author: "Add a title from your collection", reason: "Encourages students to ask for help when they need it.", color: "#e9f6ea" },
+              { title: "Title, Author, Topic", author: "Add a title from your collection", reason: "Connects directly to the main clues readers use.", color: "#fff0d9" },
+              { title: "Curious Readers", author: "Add a title from your collection", reason: "Builds confidence in searching and exploring.", color: "#f5ebff" }
+            ]
+          },
+          watch: {
+            label: "Watch",
+            emoji: "🎬",
+            type: "video",
+            title: "Watch • How to Find a Book",
+            subtitle: "Notice the clues readers use to search for books.",
+            intro: "Watch for the different clues a student can use when looking for a book.",
+            watchFor: "Watch for the clues readers use to find books.",
+            videoTitle: "Add a finding books video here",
+            videoUrl: "",
+            afterPrompt: "Which clue would help you most: title, author, or section?"
+          },
+          think: {
+            label: "Think",
+            emoji: "💭",
+            type: "game",
+            title: "Think • Find That Book!",
+            subtitle: "Choose the best clue for finding a book.",
+            intro: "Read the question and choose the clue that would help the most.",
+            gameType: "quiz",
+            question: "You want a true book about whales. Which clue helps first?",
+            options: [
+              "Look in the nonfiction section",
+              "Look for a fairy tale shelf",
+              "Choose the noisiest part of the library"
+            ],
+            correctAnswerIndex: 0,
+            successMessage: "Yes. A true book about whales belongs in nonfiction.",
+            retryMessage: "Try again. Think about whether the book is real information or a made-up story."
+          },
+          create: {
+            label: "Create",
+            emoji: "🎨",
+            type: "prompt",
+            title: "Create • Make a How-to Find a Book Guide",
+            subtitle: "Teach someone else how to find a book in the library.",
+            intro: "Create a guide, poster, comic, or short explanation that shows the steps for finding a book.",
+            formatOptions: ["Flowchart", "Poster", "Comic", "Short writing", "Labeled drawing"],
+            task: "Create a guide that teaches someone how to find a book in the library.",
+            includeIdeas: [
+              "use the title",
+              "use the author",
+              "think about the section",
+              "check shelves carefully",
+              "ask for help"
+            ],
+            successLooksLike: [
+              "your guide teaches at least 3 steps",
+              "your ideas are clear and useful",
+              "someone else could follow your guide"
+            ]
+          },
+          explore: {
+            label: "Explore",
+            emoji: "🔎",
+            type: "reflection-form",
+            title: "Explore • Big 3 Reflection",
+            subtitle: "Think about how search clues help you find books.",
+            intro: "Use the Big 3 to reflect on becoming a more independent library user.",
+            prompts: [
+              { question: "What am I learning?", starter: "I am learning...", sample: "I am learning how to find books using clues." },
+              { question: "Why is it important?", starter: "This is important because...", sample: "This is important because it helps me find books more independently." },
+              { question: "What will I do with this learning?", starter: "I will...", sample: "I will use title, author, section, and help from adults when I need to find a book." }
+            ]
+          }
+        }
+      },
+
+      6: {
+        title: "Stop 6 • Check-Out System",
+        description: "Learn the steps for borrowing, waiting your turn, returning books, and solving problems calmly.",
+        cards: {
+          read: {
+            label: "Read",
+            emoji: "📖",
+            type: "bookshelf",
+            title: "Read • Virtual Library",
+            subtitle: "Browse books connected to borrowing, returning, and responsibility.",
+            intro: "Explore books that support responsibility, routines, and caring for borrowed materials.",
+            teacherNote: "Later, replace these placeholders with books from your collection that connect to borrowing and responsibility.",
+            books: [
+              { title: "Borrow, Return, Repeat", author: "Add a title from your collection", reason: "Helps students think about how borrowing works.", color: "#dcecff" },
+              { title: "Waiting My Turn", author: "Add a title from your collection", reason: "Connects to line-up routines during checkout.", color: "#e9f6ea" },
+              { title: "Responsible Readers", author: "Add a title from your collection", reason: "Builds the idea of caring for borrowed items.", color: "#fff0d9" },
+              { title: "When Problems Happen", author: "Add a title from your collection", reason: "Supports discussion about what to do if a book is forgotten, lost, or damaged.", color: "#f5ebff" }
+            ]
+          },
+          watch: {
+            label: "Watch",
+            emoji: "🎬",
+            type: "video",
+            title: "Watch • How Check-Out Works",
+            subtitle: "Notice the steps students follow when borrowing library books.",
+            intro: "Watch and notice how students choose books, wait in line, check out, and return books responsibly.",
+            watchFor: "Watch for the steps students follow when borrowing a book.",
+            videoTitle: "Add a checkout system video here",
+            videoUrl: "",
+            afterPrompt: "What should you do while waiting in line?"
+          },
+          think: {
+            label: "Think",
+            emoji: "💭",
+            type: "game",
+            title: "Think • Checkout Challenge",
+            subtitle: "Put borrowing steps in the correct order.",
+            intro: "Think about what happens first, next, and last when borrowing a library book.",
+            gameType: "sequence",
+            steps: [
+              "Choose a book",
+              "Stand in line",
+              "Wait your turn",
+              "Check out the book",
+              "Carry it carefully"
+            ],
+            successMessage: "Great job. That is a calm and respectful borrowing routine.",
+            retryMessage: "Try again. Think through the borrowing process from beginning to end."
+          },
+          create: {
+            label: "Create",
+            emoji: "🎨",
+            type: "prompt",
+            title: "Create • Design a Responsible Borrower Badge or Reminder Card",
+            subtitle: "Create something that reminds students how to borrow books responsibly.",
+            intro: "Create a badge, checklist, poster, or reminder card about borrowing and returning books the right way.",
+            formatOptions: ["Badge", "Checklist", "Poster", "Short writing", "Mini booklet"],
+            task: "Create something that reminds students how to be responsible borrowers.",
+            includeIdeas: [
+              "stand in line",
+              "wait your turn",
+              "carry books carefully",
+              "return books properly",
+              "ask for help if there is a problem"
+            ],
+            successLooksLike: [
+              "your creation includes at least 3 responsible borrowing habits",
+              "it is clear and easy to understand",
+              "it would help another student remember what to do"
+            ]
+          },
+          explore: {
+            label: "Explore",
+            emoji: "🔎",
+            type: "reflection-form",
+            title: "Explore • Big 3 Reflection",
+            subtitle: "Think about why responsible borrowing matters.",
+            intro: "Use the Big 3 to reflect on borrowing and returning books.",
+            prompts: [
+              { question: "What am I learning?", starter: "I am learning...", sample: "I am learning how to borrow and return books responsibly." },
+              { question: "Why is it important?", starter: "This is important because...", sample: "This is important because responsible borrowing helps the library work well for everyone." },
+              { question: "What will I do with this learning?", starter: "I will...", sample: "I will stand in line, wait my turn, return books properly, and speak up if there is a problem." }
+            ]
+          }
+        }
+      }
+    };
+
+    function getProgress() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveProgress(progress) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    }
+
+    function getCardId(stopNumber, cardKey) {
+      return `stop-${stopNumber}-${cardKey}`;
+    }
+
+    function isComplete(stopNumber, cardKey) {
+      const progress = getProgress();
+      return !!progress[getCardId(stopNumber, cardKey)];
+    }
+
+    function markComplete(stopNumber, cardKey) {
+      const progress = getProgress();
+      progress[getCardId(stopNumber, cardKey)] = true;
+      saveProgress(progress);
+      loadStop(currentStop);
+    }
+
+    function resetProgress() {
+      if (!confirm("Reset all completion checkmarks?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      etiquetteQuestState = null;
+      loadStop(currentStop);
+      closeCard();
+    }
+
+    function stopProgressCount(stopNumber) {
+      let done = 0;
+      CARD_ORDER.forEach(cardKey => {
+        if (isComplete(stopNumber, cardKey)) done++;
+      });
+      return done;
+    }
+
+    function escapeHTML(str = "") {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderStopNav() {
+      const nav = document.getElementById("stopNav");
+      nav.innerHTML = Object.keys(stops).map(num => {
+        const stopNumber = Number(num);
+        const stop = stops[stopNumber];
+        const done = stopProgressCount(stopNumber);
+        return `
+          <button class="stop-btn ${currentStop === stopNumber ? "active" : ""}" onclick="loadStop(${stopNumber})">
+            <strong>${stop.title}</strong>
+            <span>${stop.description}</span>
+            <div class="small-progress">${done} / 5 complete</div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function loadStop(stopNumber) {
+      currentStop = stopNumber;
+      const stop = stops[stopNumber];
+      const done = stopProgressCount(stopNumber);
+
+      renderStopNav();
+
+      document.getElementById("stopHeader").innerHTML = `
+        <div class="stop-header-top">
+          <div>
+            <div class="eyebrow">Library Learning Stop</div>
+            <h2>${stop.title}</h2>
+            <p>${stop.description}</p>
+          </div>
+          <div class="progress-pill">${done} / 5 complete</div>
+        </div>
+        ${done === 5 ? `<div class="finished-stop">🎉 You finished this stop. Great work, explorer!</div>` : ""}
+      `;
+
+      document.getElementById("cardsGrid").innerHTML = CARD_ORDER.map(cardKey => {
+        const card = stop.cards[cardKey];
+        const status = isComplete(stopNumber, cardKey) ? "✔ Complete" : "Not started";
+        return `
+          <article class="activity-card ${cardKey}-card">
+            <div class="card-badge ${cardKey}-badge">${card.emoji} ${card.label}</div>
+            <h3>${card.title}</h3>
+            <p>${card.subtitle}</p>
+            <div class="card-footer">
+              <div class="card-status ${isComplete(stopNumber, cardKey) ? "done" : ""}">${status}</div>
+              <button class="primary-btn" onclick="openCard(${stopNumber}, '${cardKey}')">Open</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openCard(stopNumber, cardKey) {
+      const stop = stops[stopNumber];
+      const card = stop.cards[cardKey];
+
+      if (!(card.gameType === "etiquette-quest")) {
+        etiquetteQuestState = null;
+      }
+
+      document.getElementById("activityStopLabel").textContent = stop.title;
+      document.getElementById("activityTitle").textContent = card.title;
+
+      let html = "";
+      if (card.type === "bookshelf") html = renderBookshelf(stopNumber, cardKey, card);
+      if (card.type === "video") html = renderVideo(stopNumber, cardKey, card);
+      if (card.type === "game") html = renderGame(stopNumber, cardKey, card);
+      if (card.type === "prompt") html = renderCreatePrompt(stopNumber, cardKey, card);
+      if (card.type === "reflection-form") html = renderReflectionForm(stopNumber, cardKey, card);
+
+      document.getElementById("activityContent").innerHTML = html;
+      document.getElementById("activityScreen").classList.add("open");
+      document.getElementById("activityScreen").setAttribute("aria-hidden", "false");
+    }
+
+    function rerenderCurrentCard(stopNumber, cardKey) {
+      const card = stops[stopNumber].cards[cardKey];
+      let html = "";
+      if (card.type === "game") html = renderGame(stopNumber, cardKey, card);
+      document.getElementById("activityContent").innerHTML = html;
+    }
+
+    function closeCard() {
+      document.getElementById("activityScreen").classList.remove("open");
+      document.getElementById("activityScreen").setAttribute("aria-hidden", "true");
+    }
+
+    function renderCompleteBanner(stopNumber, cardKey) {
+      if (!isComplete(stopNumber, cardKey)) return "";
+      return `<div class="complete-banner">✔ You already completed this card.</div>`;
+    }
+
+    function completeCard(stopNumber, cardKey) {
+      markComplete(stopNumber, cardKey);
+      openCard(stopNumber, cardKey);
+    }
+
+    function renderBookshelf(stopNumber, cardKey, card) {
+      const booksHTML = card.books.map(book => `
+        <div class="book-card">
+          <div class="book-cover" style="background:${book.color}">${escapeHTML(book.title)}</div>
+          <div class="book-meta">
+            <strong>${escapeHTML(book.title)}</strong>
+            <div><em>${escapeHTML(book.author)}</em></div>
+            <div>${escapeHTML(book.reason)}</div>
+          </div>
+        </div>
+      `).join("");
+
+      return `
+        <div class="activity-badge ${cardKey}">${card.emoji} ${card.label}</div>
+        <p class="lead">${card.intro}</p>
+        <div class="activity-grid">
+          <div class="activity-panel">
+            <h3>Virtual bookshelf</h3>
+            <div class="books-grid">${booksHTML}</div>
+            <div class="teacher-note"><strong>Teacher note:</strong> ${card.teacherNote}</div>
+          </div>
+          <div class="activity-panel">
+            <h3>Complete this card</h3>
+            <p class="help-note">Browse the shelf and talk about how these books connect to the stop topic. When you are ready, mark this card complete.</p>
+            <div class="action-row">
+              <button class="primary-btn" onclick="completeCard(${stopNumber}, '${cardKey}')">Mark Complete</button>
+            </div>
+            ${renderCompleteBanner(stopNumber, cardKey)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderVideo(stopNumber, cardKey, card) {
+      const videoHTML = card.videoUrl
+        ? `<iframe class="video-frame" src="${card.videoUrl}" title="${escapeHTML(card.videoTitle)}" allowfullscreen></iframe>`
+        : `<div class="video-box"><div><strong>${escapeHTML(card.videoTitle)}</strong><br><br>Add a video URL later.<br>For now, this card structure is ready.</div></div>`;
+
+      return `
+        <div class="activity-badge ${cardKey}">${card.emoji} ${card.label}</div>
+        <p class="lead">${card.intro}</p>
+        <div class="activity-grid">
+          <div class="activity-panel">
+            <h3>Video</h3>
+            ${videoHTML}
+            <div class="watch-prompt"><strong>Watch for:</strong> ${card.watchFor}</div>
+          </div>
+          <div class="activity-panel">
+            <h3>After watching</h3>
+            <p class="help-note">${card.afterPrompt}</p>
+            <div class="teacher-note"><strong>Response idea:</strong> Discuss with a partner, answer aloud, or jot your thinking in a notebook or on paper.</div>
+            <div class="action-row">
+              <button class="primary-btn" onclick="completeCard(${stopNumber}, '${cardKey}')">Mark Complete</button>
+            </div>
+            ${renderCompleteBanner(stopNumber, cardKey)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCreatePrompt(stopNumber, cardKey, card) {
+      return `
+        <div class="activity-badge ${cardKey}">${card.emoji} ${card.label}</div>
+        <p class="lead">${card.intro}</p>
+        <div class="activity-grid">
+          <div class="activity-panel">
+            <h3>Your creative options</h3>
+            <div class="tag-wrap">
+              ${card.formatOptions.map(option => `<div class="tag">${escapeHTML(option)}</div>`).join("")}
+            </div>
+            <h3>Your task</h3>
+            <p class="help-note">${escapeHTML(card.task)}</p>
+            <h3>You could include</h3>
+            <ul class="prompt-list">
+              ${card.includeIdeas.map(item => `<li>${escapeHTML(item)}</li>`).join("")}
+            </ul>
+            <h3>Success looks like</h3>
+            <ul class="criteria-list">
+              ${card.successLooksLike.map(item => `<li>${escapeHTML(item)}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="activity-panel">
+            <h3>How to respond</h3>
+            <p class="help-note">This card is a prompt screen only. Students can respond by drawing, building, writing in a notebook, talking with a partner, or completing the task offline.</p>
+            <div class="teacher-note"><strong>Teacher idea:</strong> Use paper, a whiteboard, a design app, a notebook, or another classroom tool for the final product.</div>
+            <div class="action-row">
+              <button class="primary-btn" onclick="completeCard(${stopNumber}, '${cardKey}')">Mark Complete</button>
+            </div>
+            ${renderCompleteBanner(stopNumber, cardKey)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderReflectionForm(stopNumber, cardKey, card) {
+      const promptsHTML = card.prompts.map(prompt => `
+        <div class="reflection-card">
+          <h4>${escapeHTML(prompt.question)}</h4>
+          <div class="starter">${escapeHTML(prompt.starter)}</div>
+          <div class="sample"><strong>Example:</strong> ${escapeHTML(prompt.sample)}</div>
+        </div>
+      `).join("");
+
+      return `
+        <div class="activity-badge ${cardKey}">${card.emoji} ${card.label}</div>
+        <p class="lead">${card.intro}</p>
+        <div class="activity-grid">
+          <div class="activity-panel">
+            <h3>The Big 3</h3>
+            <div class="reflection-grid">${promptsHTML}</div>
+          </div>
+          <div class="activity-panel">
+            <h3>Open the reflection form</h3>
+            <p class="help-note">This reflection is collected in Microsoft Forms instead of being saved on the device.</p>
+            <div class="form-note">
+              <strong>Your Microsoft Form should include:</strong>
+              <ul class="form-fields-list">
+                <li>Student Name — text box</li>
+                <li>Grade — single choice</li>
+                <li>Teacher — single choice</li>
+                <li>What am I learning? — text response</li>
+                <li>Why is it important? — text response</li>
+                <li>What will I do with this learning? — text response</li>
+              </ul>
+            </div>
+            <div class="action-row">
+              <a class="primary-link" href="${reflectionForms[stopNumber]}" target="_blank" rel="noopener">Open Reflection Form</a>
+              <button class="secondary-btn" onclick="completeCard(${stopNumber}, '${cardKey}')">I Submitted My Reflection</button>
+            </div>
+            ${renderCompleteBanner(stopNumber, cardKey)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGame(stopNumber, cardKey, card) {
+      if (card.gameType === "quiz") return renderQuizGame(stopNumber, cardKey, card);
+      if (card.gameType === "sorter") return renderSorterGame(stopNumber, cardKey, card);
+      if (card.gameType === "sequence") return renderSequenceGame(stopNumber, cardKey, card);
+      if (card.gameType === "etiquette-quest") return renderEtiquetteQuest(stopNumber, cardKey, card);
+      return `<div class="activity-panel"><p class="help-note">This game type is not set up yet.</p></div>`;
+    }
+
+    function renderQuizGame(stopNumber, cardKey, card) {
+      const optionsHTML = card.options.map((option, index) => `
+        <label class="quiz-option">
+          <input type="radio" name="quiz-answer" value="${index}">
+          <span>${escapeHTML(option)}</span>
+        </label>
+      `).join("");
+
+      return `
+        <div class="activity-badge ${cardKey}">${card.emoji} ${card.label}</div>
+        <p class="lead">${card.intro}</p>
+        <div class="activity-grid">
+          <div class="activity-panel">
+            <h3>${escapeHTML(card.question)}</h3>
+            <div class="quiz-options">${optionsHTML}</div>
+            <div class="action-row">
+              <button class="primary-btn" onclick="checkQuizAnswer(${stopNumber}, '${cardKey}')">Check Answer</button>
+            </div>
+            <div class="feedback" id="gameFeedback"></div>
+            ${renderCompleteBanner(stopNumber, cardKey)}
+          </div>
+          <div class="activity-panel">
+            <h3>Helpful hint</h3>
+            <p class="help-note">${escapeHTML(card.subtitle)}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function checkQuizAnswer(stopNumber, cardKey) {
+      const card = stops[stopNumber].cards[cardKey];
+      const selected = document.querySelector('input[name="quiz-answer"]:checked');
+      const feedback = document.getElementById("gameFeedback");
+      feedback.className = "feedback";
+
+      if (!selected) {
+        feedback.classList.add("error", "show");
+        feedback.innerHTML = "<strong>Choose an answer first.</strong>";
+        return;
+      }
+
+      if (Number(selected.value) === card.correctAnswerIndex) {
+        feedback.classList.add("success", "show");
+        feedback.innerHTML = `<strong>Correct!</strong> ${card.successMessage}`;
+        markComplete(stopNumber, cardKey);
+      } else {
+        feedback.classList.add("retry", "show");
+        feedback.innerHTML = `<strong>Try again.</strong> ${card.retryMessage}`;
+      }
+    }
+
+    function renderSorterGame(stopNumber, cardKey, card) {
+      const itemsHTML = card.items.map(item => `
+        <div class="sorter-card" id="sort-card-${cardKey}-${item.id}">
+          <h4>${escapeHTML(item.text)}</h4>
+          <div class="sorter-choices">
+            ${card.sorterOptions.map(option => `
+              <label>
+                <input type="radio" name="sort-${cardKey}-${item.id}" value="${option.value}">
+                ${escapeHTML(option.label)}
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      return `
+        <div class="activity-badge ${cardKey}">${card.emoji} ${card.label}</div>
+        <p class="lead">${card.intro}</p>
+        <div class="activity-grid">
+          <div class="activity-panel">
+            <h3>${escapeHTML(card.title.replace("Think • ", ""))}</h3>
+            <div class="sorter-list">${itemsHTML}</div>
+            <div class="action-row">
+              <button class="primary-btn" onclick="checkSorterGame(${stopNumber}, '${cardKey}')">Check Sorting</button>
+              <button class="secondary-btn" onclick="resetSorterGame(${stopNumber}, '${cardKey}')">Reset</button>
+            </div>
+            <div class="feedback" id="gameFeedback"></div>
+            ${renderCompleteBanner(stopNumber, cardKey)}
+          </div>
+          <div class="activity-panel">
+            <h3>Helpful hint</h3>
+            <p class="help-note">${escapeHTML(card.retryMessage)}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function checkSorterGame(stopNumber, cardKey) {
+      const card = stops[stopNumber].cards[cardKey];
+      let correctCount = 0;
+      const total = card.items.length;
+
+      card.items.forEach(item => {
+        const selected = document.querySelector(`input[name="sort-${cardKey}-${item.id}"]:checked`);
+        const cardEl = document.getElementById(`sort-card-${cardKey}-${item.id}`);
+        cardEl.classList.remove("choice-correct", "choice-incorrect");
+
+        if (selected && selected.value === item.correct) {
+          correctCount++;
+          cardEl.classList.add("choice-correct");
+        } else {
+          cardEl.classList.add("choice-incorrect");
+        }
+      });
+
+      const feedback = document.getElementById("gameFeedback");
+      feedback.className = "feedback";
+
+      if (correctCount === total) {
+        feedback.classList.add("success", "show");
+        feedback.innerHTML = `<strong>Great job!</strong> ${card.successMessage}`;
+        markComplete(stopNumber, cardKey);
+      } else {
+        feedback.classList.add("retry", "show");
+        feedback.innerHTML = `<strong>Keep trying.</strong> You got ${correctCount} out of ${total} correct.`;
+      }
+    }
+
+    function resetSorterGame(stopNumber, cardKey) {
+      const card = stops[stopNumber].cards[cardKey];
+      card.items.forEach(item => {
+        document.querySelectorAll(`input[name="sort-${cardKey}-${item.id}"]`).forEach(input => input.checked = false);
+        const cardEl = document.getElementById(`sort-card-${cardKey}-${item.id}`);
+        if (cardEl) cardEl.classList.remove("choice-correct", "choice-incorrect");
+      });
+      const feedback = document.getElementById("gameFeedback");
+      if (feedback) {
+        feedback.className = "feedback";
+        feedback.innerHTML = "";
+      }
+    }
+
+    function renderSequenceGame(stopNumber, cardKey, card) {
+      const options = card.steps.map((_, idx) => `<option value="${idx + 1}">${idx + 1}</option>`).join("");
+
+      const rowsHTML = card.steps.map((step, index) => `
+        <div class="sequence-row">
+          <div>${escapeHTML(step)}</div>
+          <select id="sequence-${cardKey}-${index}">
+            <option value="">Order</option>
+            ${options}
+          </select>
+        </div>
+      `).join("");
+
+      return `
+        <div class="activity-badge ${cardKey}">${card.emoji} ${card.label}</div>
+        <p class="lead">${card.intro}</p>
+        <div class="activity-grid">
+          <div class="activity-panel">
+            <h3>Put the steps in order</h3>
+            <div class="sequence-list">${rowsHTML}</div>
+            <div class="action-row">
+              <button class="primary-btn" onclick="checkSequenceGame(${stopNumber}, '${cardKey}')">Check Order</button>
+            </div>
+            <div class="feedback" id="gameFeedback"></div>
+            ${renderCompleteBanner(stopNumber, cardKey)}
+          </div>
+          <div class="activity-panel">
+            <h3>Helpful hint</h3>
+            <p class="help-note">Think about what should happen first, next, and last.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function checkSequenceGame(stopNumber, cardKey) {
+      const card = stops[stopNumber].cards[cardKey];
+      const feedback = document.getElementById("gameFeedback");
+      feedback.className = "feedback";
+
+      const chosen = card.steps.map((_, index) => {
+        const value = document.getElementById(`sequence-${cardKey}-${index}`).value;
+        return value === "" ? null : Number(value);
+      });
+
+      if (chosen.some(v => v === null)) {
+        feedback.classList.add("error", "show");
+        feedback.innerHTML = "<strong>Finish all the order boxes first.</strong>";
+        return;
+      }
+
+      const uniqueCount = new Set(chosen).size;
+      if (uniqueCount !== card.steps.length) {
+        feedback.classList.add("retry", "show");
+        feedback.innerHTML = "<strong>Check again.</strong> Each number should be used only once.";
+        return;
+      }
+
+      const correct = chosen.every((value, index) => value === index + 1);
+
+      if (correct) {
+        feedback.classList.add("success", "show");
+        feedback.innerHTML = `<strong>Excellent!</strong> ${card.successMessage}`;
+        markComplete(stopNumber, cardKey);
+      } else {
+        feedback.classList.add("retry", "show");
+        feedback.innerHTML = `<strong>Try again.</strong> ${card.retryMessage}`;
+      }
+    }
+
+    /* Etiquette Quest */
+
+    function initEtiquetteQuest(stopNumber, cardKey) {
+      const quest = stops[stopNumber].cards[cardKey].quest;
+      etiquetteQuestState = {
+        stopNumber,
+        cardKey,
+        started: false,
+        currentRound: 0,
+        completedRounds: new Array(quest.rounds.length).fill(false)
+      };
+    }
+
+    function renderEtiquetteQuest(stopNumber, cardKey, card) {
+      if (
+        !etiquetteQuestState ||
+        etiquetteQuestState.stopNumber !== stopNumber ||
+        etiquetteQuestState.cardKey !== cardKey
+      ) {
+        initEtiquetteQuest(stopNumber, cardKey);
+      }
+
+      const quest = card.quest;
+
+      if (!etiquetteQuestState.started) {
+        return `
+          <div class="activity-badge ${cardKey}">${card.emoji} ${card.label}</div>
+          <div class="quest-shell">
+            <div class="quest-hero">
+              <div class="quest-kicker">🏅 Mini-Game</div>
+              <h3>${escapeHTML(quest.introTitle)}</h3>
+              <p>${escapeHTML(quest.introText)}</p>
+              <div class="quest-progress">
+                ${quest.rounds.map((round, index) => `
+                  <div class="quest-step">
+                    <strong>Round ${index + 1}</strong>
+                    <span>${escapeHTML(round.label)}</span>
+                  </div>
+                `).join("")}
+              </div>
+              <div class="action-row">
+                <button class="primary-btn" onclick="startEtiquetteQuest(${stopNumber}, '${cardKey}')">Start Quest</button>
+              </div>
+            </div>
+
+            <div class="activity-grid">
+              <div class="activity-panel">
+                <h3>What you will do</h3>
+                <ul class="criteria-list">
+                  <li>Sort good and poor library choices</li>
+                  <li>Choose the right voice level</li>
+                  <li>Practice line-up behavior</li>
+                  <li>Solve short library situations</li>
+                </ul>
+              </div>
+              <div class="activity-panel">
+                <h3>Goal</h3>
+                <p class="help-note">Complete all four rounds to earn the Etiquette Expert badge and finish the Think card.</p>
+                ${renderCompleteBanner(stopNumber, cardKey)}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (etiquetteQuestState.currentRound >= quest.rounds.length) {
+        return `
+          <div class="activity-badge ${cardKey}">${card.emoji} ${card.label}</div>
+          <div class="quest-final">
+            <div class="emoji">🏅</div>
+            <h3>You earned the Etiquette Expert badge!</h3>
+            <p class="help-note">You completed all four Etiquette Quest rounds and showed that you know how to help keep the library calm, safe, and welcoming.</p>
+            <div class="quest-stars">⭐ ⭐ ⭐</div>
+            <div class="action-row" style="justify-content:center;">
+              <button class="primary-btn" onclick="completeCard(${stopNumber}, '${cardKey}')">Finish Think Card</button>
+              <button class="secondary-btn" onclick="restartEtiquetteQuest(${stopNumber}, '${cardKey}')">Play Again</button>
+            </div>
+            ${renderCompleteBanner(stopNumber, cardKey)}
+          </div>
+        `;
+      }
+
+      const round = quest.rounds[etiquetteQuestState.currentRound];
+
+      return `
+        <div class="activity-badge ${cardKey}">${card.emoji} ${card.label}</div>
+        <div class="quest-shell">
+          <div class="quest-hero">
+            <div class="quest-kicker">🏅 Etiquette Quest</div>
+            <h3>Round ${etiquetteQuestState.currentRound + 1}: ${escapeHTML(round.label)}</h3>
+            <p>${escapeHTML(round.prompt)}</p>
+            <div class="quest-progress">
+              ${quest.rounds.map((r, index) => `
+                <div class="quest-step ${etiquetteQuestState.completedRounds[index] ? 'done' : ''} ${index === etiquetteQuestState.currentRound ? 'active' : ''}">
+                  <strong>Round ${index + 1}</strong>
+                  <span>${escapeHTML(r.label)}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          ${renderQuestRound(stopNumber, cardKey, round)}
+
+        </div>
+      `;
+    }
+
+    function renderQuestRound(stopNumber, cardKey, round) {
+      if (round.kind === "sorter") {
+        return renderQuestSorterRound(stopNumber, cardKey, round);
+      }
+      if (round.kind === "scenario-radio") {
+        return renderQuestScenarioRound(stopNumber, cardKey, round);
+      }
+      if (round.kind === "select-all") {
+        return renderQuestSelectAllRound(stopNumber, cardKey, round);
+      }
+      return `<div class="quest-note">This round type is not set up yet.</div>`;
+    }
+
+    function startEtiquetteQuest(stopNumber, cardKey) {
+      initEtiquetteQuest(stopNumber, cardKey);
+      etiquetteQuestState.started = true;
+      rerenderCurrentCard(stopNumber, cardKey);
+    }
+
+    function restartEtiquetteQuest(stopNumber, cardKey) {
+      initEtiquetteQuest(stopNumber, cardKey);
+      rerenderCurrentCard(stopNumber, cardKey);
+    }
+
+    function goToNextQuestRound(stopNumber, cardKey) {
+      etiquetteQuestState.completedRounds[etiquetteQuestState.currentRound] = true;
+      etiquetteQuestState.currentRound += 1;
+      rerenderCurrentCard(stopNumber, cardKey);
+    }
+
+    function renderQuestSorterRound(stopNumber, cardKey, round) {
+      const itemsHTML = round.items.map(item => `
+        <div class="sorter-card" id="quest-sort-card-${item.id}">
+          <h4>${escapeHTML(item.text)}</h4>
+          <div class="sorter-choices">
+            ${round.sorterOptions.map(option => `
+              <label>
+                <input type="radio" name="quest-sort-${item.id}" value="${option.value}">
+                ${escapeHTML(option.label)}
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      return `
+        <div class="quest-round-grid">
+          <div class="activity-panel">
+            <h3>${escapeHTML(round.prompt)}</h3>
+            <div class="sorter-list">${itemsHTML}</div>
+            <div class="action-row">
+              <button class="primary-btn" onclick="checkQuestSorterRound(${stopNumber}, '${cardKey}')">Check Round</button>
+            </div>
+            <div class="feedback" id="questFeedback"></div>
+          </div>
+          <div class="quest-side-panel">
+            <h4>Quest hint</h4>
+            <p class="help-note">Good library choices are calm, careful, respectful, and safe.</p>
+            <div class="quest-badge-row">
+              <div class="quest-badge-pill">Quiet voice</div>
+              <div class="quest-badge-pill">Walking feet</div>
+              <div class="quest-badge-pill">Wait your turn</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function checkQuestSorterRound(stopNumber, cardKey) {
+      const round = stops[stopNumber].cards[cardKey].quest.rounds[etiquetteQuestState.currentRound];
+      let correctCount = 0;
+      const total = round.items.length;
+
+      round.items.forEach(item => {
+        const selected = document.querySelector(`input[name="quest-sort-${item.id}"]:checked`);
+        const cardEl = document.getElementById(`quest-sort-card-${item.id}`);
+        cardEl.classList.remove("choice-correct", "choice-incorrect");
+
+        if (selected && selected.value === item.correct) {
+          correctCount++;
+          cardEl.classList.add("choice-correct");
+        } else {
+          cardEl.classList.add("choice-incorrect");
+        }
+      });
+
+      const feedback = document.getElementById("questFeedback");
+      feedback.className = "feedback";
+
+      if (correctCount === total) {
+        feedback.classList.add("success", "show");
+        feedback.innerHTML = `<strong>Great job!</strong> You completed this round.`;
+        setTimeout(() => goToNextQuestRound(stopNumber, cardKey), 700);
+      } else {
+        feedback.classList.add("retry", "show");
+        feedback.innerHTML = `<strong>Keep trying.</strong> You got ${correctCount} out of ${total} correct.`;
+      }
+    }
+
+    function renderQuestScenarioRound(stopNumber, cardKey, round) {
+      const scenariosHTML = round.scenarios.map((scenario, sIndex) => `
+        <div class="scenario-card" id="scenario-card-${scenario.id}">
+          <h4>${escapeHTML(scenario.text)}</h4>
+          <div class="scenario-choices">
+            ${scenario.options.map((option, oIndex) => `
+              <label>
+                <input type="radio" name="scenario-${scenario.id}" value="${oIndex}">
+                ${escapeHTML(option)}
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      return `
+        <div class="quest-round-grid">
+          <div class="activity-panel">
+            <h3>${escapeHTML(round.prompt)}</h3>
+            <div class="quest-scenarios">${scenariosHTML}</div>
+            <div class="action-row">
+              <button class="primary-btn" onclick="checkQuestScenarioRound(${stopNumber}, '${cardKey}')">Check Round</button>
+            </div>
+            <div class="feedback" id="questFeedback"></div>
+          </div>
+          <div class="quest-side-panel">
+            <h4>Quest hint</h4>
+            <p class="help-note">Choose the answer that helps keep the library calm, safe, and respectful.</p>
+            <div class="quest-note"><strong>Think:</strong> Which action helps everyone use the library well?</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function checkQuestScenarioRound(stopNumber, cardKey) {
+      const round = stops[stopNumber].cards[cardKey].quest.rounds[etiquetteQuestState.currentRound];
+      let correctCount = 0;
+      const total = round.scenarios.length;
+
+      round.scenarios.forEach(scenario => {
+        const selected = document.querySelector(`input[name="scenario-${scenario.id}"]:checked`);
+        const cardEl = document.getElementById(`scenario-card-${scenario.id}`);
+        cardEl.classList.remove("choice-correct", "choice-incorrect");
+
+        if (selected && Number(selected.value) === scenario.correctAnswerIndex) {
+          correctCount++;
+          cardEl.classList.add("choice-correct");
+        } else {
+          cardEl.classList.add("choice-incorrect");
+        }
+      });
+
+      const feedback = document.getElementById("questFeedback");
+      feedback.className = "feedback";
+
+      if (correctCount === total) {
+        feedback.classList.add("success", "show");
+        feedback.innerHTML = `<strong>Great job!</strong> You completed this round.`;
+        setTimeout(() => goToNextQuestRound(stopNumber, cardKey), 700);
+      } else {
+        feedback.classList.add("retry", "show");
+        feedback.innerHTML = `<strong>Keep trying.</strong> You got ${correctCount} out of ${total} correct.`;
+      }
+    }
+
+    function renderQuestSelectAllRound(stopNumber, cardKey, round) {
+      const optionsHTML = round.options.map((option, index) => `
+        <label class="quiz-option">
+          <input type="checkbox" name="quest-select-all" value="${index}">
+          <span>${escapeHTML(option)}</span>
+        </label>
+      `).join("");
+
+      return `
+        <div class="quest-round-grid">
+          <div class="activity-panel">
+            <h3>${escapeHTML(round.prompt)}</h3>
+            <div class="quiz-options">${optionsHTML}</div>
+            <div class="action-row">
+              <button class="primary-btn" onclick="checkQuestSelectAllRound(${stopNumber}, '${cardKey}')">Check Round</button>
+            </div>
+            <div class="feedback" id="questFeedback"></div>
+          </div>
+          <div class="quest-side-panel">
+            <h4>Quest hint</h4>
+            <p class="help-note">Choose every action that belongs in a calm, respectful checkout line.</p>
+            <div class="quest-badge-row">
+              <div class="quest-badge-pill">Hold your book</div>
+              <div class="quest-badge-pill">Wait your turn</div>
+              <div class="quest-badge-pill">Hands to self</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function checkQuestSelectAllRound(stopNumber, cardKey) {
+      const round = stops[stopNumber].cards[cardKey].quest.rounds[etiquetteQuestState.currentRound];
+      const selected = [...document.querySelectorAll('input[name="quest-select-all"]:checked')]
+        .map(input => Number(input.value))
+        .sort((a, b) => a - b);
+
+      const correct = [...round.correctAnswers].sort((a, b) => a - b);
+      const feedback = document.getElementById("questFeedback");
+      feedback.className = "feedback";
+
+      if (selected.length === 0) {
+        feedback.classList.add("error", "show");
+        feedback.innerHTML = "<strong>Select at least one answer first.</strong>";
+        return;
+      }
+
+      const matches = selected.length === correct.length && selected.every((v, i) => v === correct[i]);
+
+      if (matches) {
+        feedback.classList.add("success", "show");
+        feedback.innerHTML = "<strong>Great job!</strong> You completed this round.";
+        setTimeout(() => goToNextQuestRound(stopNumber, cardKey), 700);
+      } else {
+        feedback.classList.add("retry", "show");
+        feedback.innerHTML = "<strong>Keep trying.</strong> Check which actions really belong in line.";
+      }
+    }
+
+    window.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") closeCard();
+    });
+
+    loadStop(1);
+  </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
